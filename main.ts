@@ -7,6 +7,13 @@ import { join } from "node:path";
 const LINE =
   "If you need a steak sauce to enjoy your steak, you didn't cook a steak, you cooked an apology.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE + "\n", "utf8");
+function resolveOutDir(): string {
+  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+}
+
+function writeEntry(outDir: string, line: string): void {
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "entry.txt"), line + "\n", "utf8");
+}
+
+writeEntry(resolveOutDir(), LINE);
